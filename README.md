@@ -8,11 +8,33 @@ In 2025, researchers at UMD and UMass ran a study called "People who frequently 
 
 The researchers also documented exactly what gave the AI text away. This skill turns those findings into rules Claude follows when it writes for you.
 
-The first 10 rules came from years of hands-on content work and pattern spotting. Rules 11 through 18 were added straight from the study's published findings, including the full "AI vocabulary" list the expert detectors kept flagging.
+In July 2026, The Economist ran a second study with a different method. They asked ChatGPT, Claude, Gemini and Grok to rewrite their own articles, then compared 55,940 sentences and 1.2m words against their own journalism, against CNN, the *New York Times* and the *Washington Post*, and against bestselling fiction from 1950 to 2022. Version 2 of this skill folds in what they found.
+
+The first 10 rules came from years of hands-on content work and pattern spotting. Rules 11 through 18 came from the 2025 study. Rules 19 through 25 came from the 2026 one. Every rule is tagged with its source and year.
+
+## Why this has a version number
+
+The tells decay.
+
+Between the two studies, twelve months apart, the banned-word list from version 1 largely expired. Models stopped delving. The tapestries went away. What replaced them is harder to spot, because the new offenders look ordinary: significant, increasingly, consequences, implications.
+
+The em dash finding reversed outright. Version 1 banned em dashes because AI overused them, which was true when I wrote it. By 2026, ChatGPT was using *markedly fewer* em dashes than human writers, and only Claude still used more. The rule survives in version 2, but for an honest reason: readers have been trained to read the dash as a robot's fingerprint, so it costs you something with a human audience even though it no longer marks you for a detector.
+
+Models learn from human writing and human feedback. They pick up what people find impressive and drop what people call out. So any static list of forbidden words has a shelf life, and the structural rules have held up far better than the vocabulary ones. That's why the word lists here are dated and the structure rules aren't.
+
+Two rules reversed in a year. Expect more to. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What it covers
 
-Structural habits like the rule of three, formulaic transitions, and hypophora. Banned vocabulary (delve, tapestry, crucial, testament, and about 80 friends). Attribution verbs, because humans just write "says" and AI can't stop writing "notes" and "emphasizes." Quote homogeneity, too-perfect grammar, safe and opinion-free content, relentlessly positive tone, generic intros, invented experts named Dr. Sarah Thompson, and yes, em dashes.
+Structural habits like the rule of three, formulaic transitions, and hypophora. Banned vocabulary, in two dated tiers, because the list moves. Attribution verbs, because humans just write "says" and AI can't stop writing "notes" and "emphasizes." Quote homogeneity, too-perfect grammar, safe and opinion-free content, relentlessly positive tone, generic intros, invented experts named Dr. Sarah Thompson, and yes, em dashes.
+
+Version 2 adds the things the 2026 study measured that nobody was talking about:
+
+- **Long words.** Every model writes with far more eight-letter-plus words than journalists do. Orwell called it pretentious diction in 1946 and it's still the cleanest single separator.
+- **Punctuation scarcity.** This one runs against instinct. Models use fewer commas and semicolons than humans and hardly any parentheses, so the newer tell is a page with too *little* punctuation. Which means stripping out your em dashes without replacing them makes the problem worse, not better.
+- **Sentence rhythm.** Models write sentences of stubbornly similar length, at roughly half to three-quarters of human variation. The rhythm gives it away even when every sentence is fine on its own.
+- **"And."** The most overused word in AI writing, and the reason the sentences run long.
+- **Nominalizations**, scientific lingo in copy that isn't scientific, and "it's not X but Y," which Claude and ChatGPT use more than any human corpus including bestselling fiction.
 
 ## Install in Claude.ai
 
@@ -33,21 +55,29 @@ Copy the `anti-ai-writing-style` folder into `~/.claude/skills/` for use across 
 
 ```
 anti-ai-writing-style/
-  SKILL.md               The skill itself
+  SKILL.md                 The skill itself
 anti-ai-writing-style.zip  Ready to upload to Claude.ai
+CHANGELOG.md               What changed in v2, and what reversed
 README.md                  You are here
 ```
 
 ## Who made this
 
-Hi, I'm AMA (Ann Marie Almariei). Partner & Creative Orchestrator at [Sageworx](https://www.sageworx.com/members/ann-marie-almariei), Community & Programming Lead at [The Vibe Marketer](https://www.thevibemarketer.com/), 20+ years in creative and content strategy, currently building with AI every day. I made this skill because I write a lot of content for myself and clients and refuse to ship copy that sounds like an LLM.
+Hi, I'm AMA (Ann Marie Almariei). Partner & Creative Orchestrator at [Sageworx](https://www.sageworx.com/members/ann-marie-almariei), 20+ years in creative and content strategy, currently building with AI every day. I made this skill because I write for a living and refuse to ship copy that sounds like a robot.
 
 - Website: [workwithAMA.io](https://www.workwithama.io)
 - X: [@amalmariei](https://x.com/amalmariei)
 - LinkedIn: [Ann Marie Almariei](https://www.linkedin.com/in/annmariealmariei/)
+- Instagram: [@amalmariei](https://www.instagram.com/amalmariei/)
 
 ## Credit
 
-Research basis: Jenna Russell, Marzena Karpinska, and Mohit Iyyer (2025), arXiv:2501.15654. Their annotated dataset and detection guide are at github.com/jenna-russell/human_detectors.
+Rules 11 through 18: Jenna Russell, Marzena Karpinska, and Mohit Iyyer (2025), *People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text*, [arXiv:2501.15654](https://arxiv.org/abs/2501.15654). Their annotated dataset and detection guide are at github.com/jenna-russell/human_detectors.
 
-Feel free to fork it, adapt it, or add your own rules. If you find a new AI tell in the wild, that's rule 19 waiting to happen.
+Rules 19 through 25: [How to spot AI writing](https://www.economist.com/culture/2026/07/30/how-to-spot-ai-writing), The Economist, July 30, 2026. Findings described here in my own words; go read theirs, the charts are worth it.
+
+Rule 19 also owes a debt to George Orwell, *Politics and the English Language* (1946), who diagnosed the long-word problem eighty years before anyone had a language model to blame it on.
+
+This skill isn't affiliated with or endorsed by any of the above.
+
+Feel free to fork it, adapt it, or add your own rules. If you find a new AI tell in the wild, that's rule 26 waiting to happen.
